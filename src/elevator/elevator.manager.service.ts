@@ -17,6 +17,7 @@ export class ElevatorManagerService implements OnModuleInit {
       (id) => {
         const elevator = new ElevatorService(this.elevatorGateway);
         elevator.id = id;
+        elevator.currentFloor = 1;
         return elevator;
       }
     );
@@ -91,16 +92,5 @@ export class ElevatorManagerService implements OnModuleInit {
     bestElevator.assignDestination(nextRequest.floor);
     console.log(`Elevator ${bestElevator.id} dispatched to floor ${nextRequest.floor}`);
     this.emitStatus();
-
-    // Lógica para encontrar el mejor ascensor: el más cercano e inactivo
-    /*const availableElevator = this.elevators.find(e => e.direction === 'idle');
-
-    if (availableElevator) {
-      const nextFloor = this.destinationQueue.shift();
-      if (nextFloor !== undefined) {
-        console.log(`Elevator ${availableElevator.id} dispatched to floor ${nextFloor}`);
-        availableElevator.moveToFloor(nextFloor);
-      }
-    }*/
   }
 }
